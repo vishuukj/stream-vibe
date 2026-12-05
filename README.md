@@ -1,37 +1,18 @@
 # StreamVibe — Interactive Media & Video Streaming Hub
 
-Week 1 milestone for the **StreamVibe** React project: a Netflix-style streaming home page built with **React** and **Vite**, demonstrating reusable component architecture, unidirectional data flow via props, and dynamic list rendering with `.map()` and `.filter()`.
+A Netflix-style streaming web app built with **React** and **Vite**, demonstrating reusable components, props, lifted state (`useState`), conditional rendering, and interactive media controls.
 
 ## ✨ Features
 
-- **Sticky Dark-Theme Navbar (`Navbar.jsx`)**: Brand header with quick section links and profile indicator.
-- **Featured Hero Player (`Hero.jsx`)**: Showcases a featured title, metadata, synopsis, and a native HTML5 `<video controls>` player streaming a local sample clip (`public/sample-clip.mp4`).
-- **Props-Driven Show Cards (`ShowCard.jsx`)**: Displays poster artwork, title, release year, and star rating received strictly via props, plus the **Stretch Goal** hover effect that enlarges the card and reveals its genre badge.
-- **Reusable Horizontal Show Rows (`ShowRow.jsx`)**: Uses `display: flex` and `overflow-x: auto` to render sideways-scrolling rows (`Trending`, `Comedy`, and `Sci-Fi & Thrillers`) filtered from `src/data/shows.js`.
+### Week 2 — Genre Filters, Details Modal & Watchlist with State
+- **Interactive Genre Filtering (`GenreFilter.jsx`)**: Filter the show catalogue dynamically across `All`, `Drama`, `Comedy`, `Sci-Fi`, and `Thriller` using lifted `selectedGenre` state in `App.jsx`.
+- **Show Details Modal (`ShowModal.jsx`)**: Clicking any `ShowCard` opens an accessible details modal with full synopsis, cast, maturity rating, seasons/episodes, and watchlist controls. Closes via the **Close** button, clicking the dark backdrop (`event.stopPropagation()` inside dialog), or pressing the **Escape** key (**Stretch Goal**).
+- **Lifted Watchlist State & Live Navbar Counter**: Stores unique show IDs in `watchlist` state in `App.jsx` (preventing duplicates), toggles between `+ Add to Watchlist` and `✓ Remove` on both cards and modal, renders a dedicated **My Watchlist** row at the top of the catalogue (with a friendly empty-state message), and syncs the live count badge in `Navbar.jsx`.
 
-## 🗂️ Project Structure
-
-```text
-StreamVibe/
-├── public/
-│   ├── posters/          # Custom SVG show posters & hero backdrop
-│   ├── favicon.svg
-│   └── sample-clip.mp4   # Compact CC0 sample video clip
-├── src/
-│   ├── components/
-│   │   ├── Hero.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── ShowCard.jsx
-│   │   └── ShowRow.jsx
-│   ├── data/
-│   │   └── shows.js      # 12 show objects + featured hero metadata
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── index.html
-└── package.json
-```
+### Week 1 — Show Catalogue, Liquid-Glass UI & Shader Controls
+- **Animated Liquid-Glass Navbar (`Navbar.jsx`)**: Frosted liquid-glass navigation pills and `4K HDR` indicator with rotating prismatic borders and light sheen.
+- **Featured Hero Video & ThreeUI Shader Button (`Hero.jsx` & `Scene.tsx`)**: Cinematic sci-fi hero section with a native HTML5 `<video controls>` player (`public/sample-clip.mp4`) and ThreeUI WebGL `ShaderButtons` (`chrome-upload`).
+- **Reusable Horizontal Show Rows (`ShowRow.jsx` & `ShowCard.jsx`)**: Sideways-scrolling rows with hover card enlargement and genre badge reveal.
 
 ## 🚀 Getting Started
 

@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import GenreFilter from './components/GenreFilter'
 import ShowRow from './components/ShowRow'
-import shows, { featuredShow } from './data/shows'
+import ShowModal from './components/ShowModal'
+import shows, { featuredShow, GENRES } from './data/shows'
 import './App.css'
 
 const navLinks = [
@@ -12,7 +15,29 @@ const navLinks = [
 ]
 
 function App() {
-  const trendingShows = shows.filter((show) => show.rating >= 8.5)
+  const [selectedGenre, setSelectedGenre] = useState('All')
+  const [selectedShow, setSelectedShow] = useState(null)
+  const [watchlist, setWatchlist] = useState([])
+
+  const handleToggleWatchlist = (showId) => {
+    setWatchlist((prev) =>
+      prev.includes(showId)
+        ? prev.filter((id) => id !== showId)
+        : [...prev, showId]
+    )
+  }
+
+  const watchlistShows = watchlist
+    .map((id) => shows.find((show) => show.id === id))
+    .filter(Boolean)
+
+  const filteredShows =
+    selectedGenre === 'All'
+      ? shows
+      : shows.filter((show) => show.genre === selectedGenre)
+
+  const trendingShows = shows.filter((show) => show.rating >= 8.6)
+  const dramaShows = shows.filter((show) => show.genre === 'Drama')
   const comedyShows = shows.filter((show) => show.genre === 'Comedy')
   const sciFiAndThrillerShows = shows.filter(
     (show) => show.genre === 'Sci-Fi' || show.genre === 'Thriller'
@@ -20,7 +45,12 @@ function App() {
 
   return (
     <div className="app">
-      <Navbar brand="StreamVibe" navLinks={navLinks} />
+      <Navbar
+        brand="StreamVibe"
+        navLinks={navLinks}
+        watchlistCount={watchlist.length}
+        onResetGenre={() => setSelectedGenre('All')}
+      />
 
       <main className="main-content">
         <Hero
@@ -35,21 +65,87 @@ function App() {
         />
 
         <div className="catalogue">
-          <ShowRow id="trending" title="Trending" shows={trendingShows} />
-          <ShowRow id="comedy" title="Comedy" shows={comedyShows} />
           <ShowRow
-            id="scifi-thrillers"
-            title="Sci-Fi &amp; Thrillers"
-            shows={sciFiAndThrillerShows}
+            id="my-watchlist"
+            title="My Watchlist"
+            shows={watchlistShows}
+            watchlist={watchlist}
+            onSelectShow={setSelectedShow}
+            onToggleWatchlist={handleToggleWatchlist}
+            emptyMessage="Your watchlist is currently empty — click '+ Add to Watchlist' on any show card or inside its details modal to save titles here."
           />
+
+          <GenreFilter
+            genres={GENRES}
+            selectedGenre={selectedGenre}
+            onSelectGenre={setSelectedGenre}
+            matchCount={filteredShows.length}
+          />
+
+          {selectedGenre === 'All' ? (
+            <>
+              <ShowRow
+                id="trending"
+                title="Trending"
+                shows={trendingShows}
+                watchlist={watchlist}
+                onSelectShow={setSelectedShow}
+                onToggleWatchlist={handleToggleWatchlist}
+              />
+              <ShowRow
+                id="drama"
+                title="Drama"
+                shows={dramaShows}
+                watchlist={watchlist}
+                onSelectShow={setSelectedShow}
+                onToggleWatchlist={handleToggleWatchlist}
+              />
+              <ShowRow
+                id="comedy"
+                title="Comedy"
+                shows={comedyShows}
+                watchlist={watchlist}
+                onSelectShow={setSelectedShow}
+                onToggleWatchlist={handleToggleWatchlist}
+              />
+              <ShowRow
+                id="scifi-thrillers"
+                title="Sci-Fi & Thrillers"
+                shows={sciFiAndThrillerShows}
+                watchlist={watchlist}
+                onSelectShow={setSelectedShow}
+                onToggleWatchlist={handleToggleWatchlist}
+              />
+            </>
+          ) : (
+            <ShowRow
+              id="genre-results"
+              title={`${selectedGenre} Shows`}
+              shows={filteredShows}
+              watchlist={watchlist}
+              onSelectShow={setSelectedShow}
+              onToggleWatchlist={handleToggleWatchlist}
+            />
+          )}
         </div>
       </main>
+
+      {selectedShow && (
+        <ShowModal
+          show={selectedShow}
+          isInWatchlist={watchlist.includes(selectedShow.id)}
+          onClose={() => setSelectedShow(null)}
+          onToggleWatchlist={handleToggleWatchlist}
+        />
+      )}
 
       <footer className="footer">
         <p>
           <strong>StreamVibe</strong> · Interactive Media &amp; Video Streaming Hub
         </p>
-        <p className="footer__sub">Built with React &amp; Vite · Week 1 Milestone</p>
+        <p className="footer__sub">
+          Built with React &amp; Vite · Week 2 Milestone (Genre Filters, Details Modal &amp; Watchlist)
+        </p>
       </footer>
     </div>
   )

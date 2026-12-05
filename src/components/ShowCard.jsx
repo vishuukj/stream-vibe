@@ -1,8 +1,22 @@
-function ShowCard({ show }) {
-  const { title, genre, year, rating, poster } = show
+function ShowCard({ show, isInWatchlist = false, onSelectShow, onToggleWatchlist }) {
+  const { id, title, genre, year, rating, poster } = show
+
+  const handleCardKeyDown = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      onSelectShow?.(show)
+    }
+  }
 
   return (
-    <article className="show-card">
+    <article
+      className="show-card"
+      tabIndex={0}
+      role="button"
+      aria-label={`View details for ${title}`}
+      onClick={() => onSelectShow?.(show)}
+      onKeyDown={handleCardKeyDown}
+    >
       <div className="show-card__poster-wrap">
         <img
           className="show-card__poster"
@@ -23,6 +37,19 @@ function ShowCard({ show }) {
           <span className="show-card__year">{year}</span>
           <span className="show-card__rating">★ {rating.toFixed(1)}</span>
         </div>
+
+        <button
+          type="button"
+          className={`show-card__watchlist-btn${isInWatchlist ? ' is-saved' : ''}`}
+          aria-pressed={isInWatchlist}
+          onClick={(event) => {
+            event.stopPropagation()
+            onToggleWatchlist?.(id)
+          }}
+          onKeyDown={(event) => event.stopPropagation()}
+        >
+          {isInWatchlist ? '✓ Remove' : '+ Add to Watchlist'}
+        </button>
       </div>
     </article>
   )
