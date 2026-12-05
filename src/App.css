@@ -95,15 +95,154 @@
   gap: 0.85rem;
 }
 
+@property --hdr-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .navbar__badge {
-  font-size: 0.7rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 0.25rem 0.55rem;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  color: #f8fafc;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.24), transparent 62%),
+    radial-gradient(ellipse at 75% 100%, rgba(56, 189, 248, 0.2), transparent 65%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+  backdrop-filter: blur(16px) saturate(190%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -1px 2px rgba(56, 189, 248, 0.24),
+    0 6px 18px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(56, 189, 248, 0.14);
+  overflow: hidden;
+  isolation: isolate;
+  cursor: default;
+  user-select: none;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.navbar__badge:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 3px rgba(125, 211, 252, 0.38),
+    0 8px 22px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(56, 189, 248, 0.32);
+}
+
+.navbar__badge-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--hdr-angle),
+    rgba(255, 255, 255, 0.18) 0deg,
+    rgba(125, 211, 252, 0.85) 75deg,
+    rgba(255, 255, 255, 0.92) 115deg,
+    rgba(196, 181, 253, 0.75) 170deg,
+    rgba(255, 255, 255, 0.14) 240deg,
+    rgba(244, 114, 182, 0.65) 310deg,
+    rgba(255, 255, 255, 0.18) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: hdrPrismSpin 5.5s linear infinite;
+}
+
+.navbar__badge-sheen {
+  position: absolute;
+  top: -60%;
+  left: -35%;
+  width: 42%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: rotate(24deg) translateX(-140%);
+  pointer-events: none;
+  animation: hdrGlassSheen 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.navbar__badge-dot {
+  position: relative;
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  box-shadow:
+    0 0 8px #38bdf8,
+    0 0 14px rgba(56, 189, 248, 0.8);
+  animation: hdrDotPulse 2.4s ease-in-out infinite;
+}
+
+.navbar__badge-text {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, #ffffff 15%, #dbeafe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 6px rgba(56, 189, 248, 0.25);
+}
+
+@keyframes hdrPrismSpin {
+  to {
+    --hdr-angle: 360deg;
+  }
+}
+
+@keyframes hdrGlassSheen {
+  0%,
+  18% {
+    transform: rotate(24deg) translateX(-160%);
+  }
+  52%,
+  100% {
+    transform: rotate(24deg) translateX(420%);
+  }
+}
+
+@keyframes hdrDotPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__badge-ring,
+  .navbar__badge-sheen,
+  .navbar__badge-dot {
+    animation: none;
+  }
 }
 
 .navbar__avatar {

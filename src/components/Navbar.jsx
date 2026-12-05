@@ -22,7 +22,12 @@ function Navbar({ brand = 'StreamVibe', navLinks = [] }) {
         </nav>
 
         <div className="navbar__actions">
-          <span className="navbar__badge">4K HDR</span>
+          <span className="navbar__badge" title="4K Ultra HD · High Dynamic Range Active">
+            <span className="navbar__badge-ring" aria-hidden="true" />
+            <span className="navbar__badge-sheen" aria-hidden="true" />
+            <span className="navbar__badge-dot" aria-hidden="true" />
+            <span className="navbar__badge-text">4K HDR</span>
+          </span>
           <div className="navbar__avatar" title="Member Profile" aria-label="Member Profile">
             SV
           </div>
