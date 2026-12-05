@@ -1,8 +1,17 @@
+import { useState } from 'react'
+
 function Navbar({ brand = 'StreamVibe', navLinks = [] }) {
+  const [activeHref, setActiveHref] = useState('#top')
+
   return (
     <header className="navbar">
       <div className="navbar__inner">
-        <a href="#top" className="navbar__brand" aria-label={`${brand} Home`}>
+        <a
+          href="#top"
+          className="navbar__brand"
+          aria-label={`${brand} Home`}
+          onClick={() => setActiveHref('#top')}
+        >
           <span className="navbar__logo-icon" aria-hidden="true">
             ▶
           </span>
@@ -11,13 +20,25 @@ function Navbar({ brand = 'StreamVibe', navLinks = [] }) {
 
         <nav className="navbar__nav" aria-label="Primary navigation">
           <ul className="navbar__links">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className="navbar__link">
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {navLinks.map((link, index) => {
+              const isActive = activeHref === link.href
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="navbar__link"
+                    data-active={isActive}
+                    style={{ '--nav-delay': `${index * 0.65}s` }}
+                    onClick={() => setActiveHref(link.href)}
+                  >
+                    <span className="navbar__link-ring" aria-hidden="true" />
+                    <span className="navbar__link-sheen" aria-hidden="true" />
+                    <span className="navbar__link-dot" aria-hidden="true" />
+                    <span className="navbar__link-text">{link.label}</span>
+                  </a>
+                </li>
+              )
+            })}
           </ul>
         </nav>
 
