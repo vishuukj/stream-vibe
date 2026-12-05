@@ -631,10 +631,63 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
+.hero__custom-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 14px;
+  background: rgba(13, 18, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.hero__control-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero__ctrl-btn {
+  padding: 0.4rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.18s ease,
+    opacity 0.2s ease;
+}
+
+.hero__ctrl-btn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(125, 211, 252, 0.55);
+  transform: translateY(-1px);
+}
+
+.hero__ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hero__ctrl-btn.is-muted {
+  background: rgba(229, 9, 20, 0.24);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+}
+
 .hero__video-caption {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
-  text-align: right;
   opacity: 0.85;
 }
 
@@ -668,10 +721,30 @@
 
 .show-row__header {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 0.65rem;
   padding: 0 0.35rem;
   margin-bottom: 0.25rem;
+}
+
+.show-row__header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.show-row__view-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  transition: color 0.2s ease;
+}
+
+.show-row__view-link:hover {
+  color: #bae6fd;
+  text-decoration: underline;
 }
 
 .show-row__title {
@@ -1572,6 +1645,169 @@
   color: var(--text-muted);
 }
 
+/* Personal Star Rating Component */
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.star-rating--sm {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.star-rating__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.star-rating__btn {
+  padding: 0.1rem 0.14rem;
+  border: 0;
+  background: transparent;
+  color: rgba(148, 163, 184, 0.42);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.16s ease, transform 0.16s ease, text-shadow 0.16s ease;
+}
+
+.star-rating--sm .star-rating__btn {
+  font-size: 0.98rem;
+}
+
+.star-rating--lg .star-rating__btn {
+  font-size: 1.45rem;
+  padding: 0.12rem 0.2rem;
+}
+
+.star-rating__btn:hover {
+  transform: scale(1.2);
+}
+
+.star-rating__btn.is-filled {
+  color: #fbbf24;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.48);
+}
+
+.star-rating__label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.show-detail-card__rating-box {
+  margin-bottom: 1.45rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.show-page__top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Dedicated Watchlist Page (/watchlist) */
+.watchlist-page {
+  padding: 2.25rem 2rem 4rem;
+}
+
+.watchlist-page__container {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+.watchlist-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(22, 30, 50, 0.82) 0%,
+    rgba(12, 16, 28, 0.65) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+}
+
+.watchlist-page__title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0.2rem;
+}
+
+.watchlist-page__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.watchlist-stat {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.watchlist-stat strong {
+  color: #ffffff;
+}
+
+.watchlist-empty {
+  padding: 3.5rem 2rem;
+  border-radius: 22px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(13, 18, 32, 0.62);
+  backdrop-filter: blur(12px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.watchlist-empty h2 {
+  font-size: 1.45rem;
+  color: #ffffff;
+}
+
+.watchlist-empty p {
+  max-width: 52ch;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.35rem;
+}
+
+.watchlist-grid .show-card {
+  flex: initial;
+  width: 100%;
+}
+
 /* Footer */
 .footer {
   border-top: 1px solid var(--border-subtle);
@@ -1590,18 +1826,31 @@
 }
 
 /* Responsive */
-@media (max-width: 920px) {
-  .hero__inner {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
+@media (max-width: 960px) {
+  .navbar__inner {
+    flex-wrap: wrap;
+    padding: 0.75rem 1.25rem;
+    gap: 0.65rem;
   }
 
-  .hero__video-caption {
-    text-align: left;
+  .navbar__nav {
+    order: 3;
+    width: 100%;
   }
 
   .navbar__links {
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    scrollbar-width: none;
+  }
+
+  .navbar__links::-webkit-scrollbar {
     display: none;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
 }
 
@@ -1634,9 +1883,20 @@
 @media (max-width: 600px) {
   .navbar__inner,
   .hero,
-  .catalogue {
-    padding-left: 1.15rem;
-    padding-right: 1.15rem;
+  .catalogue,
+  .show-page,
+  .watchlist-page {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .navbar__badge {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
   }
 
   .hero__upload-dock {
@@ -1648,15 +1908,42 @@
 
   .shader-frame {
     flex: none;
-    width: 240px;
-    height: 176px;
+    width: 232px;
+    height: 170px;
+  }
+
+  .search-section,
+  .genre-filter {
+    padding: 1rem;
+  }
+
+  .search-input-wrap {
+    flex: 1 1 100%;
+  }
+
+  .search-actions {
+    width: 100%;
+  }
+
+  .search-submit-btn {
+    flex: 1;
   }
 
   .show-row {
-    padding: 1.1rem 0.9rem 0.5rem;
+    padding: 1.05rem 0.85rem 0.5rem;
   }
 
   .show-card {
-    flex: 0 0 170px;
+    flex: 0 0 168px;
+  }
+
+  .watchlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .cast-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
   }
 }

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import StarRating from '../components/StarRating'
+import { useWatchlist } from '../context/useWatchlist'
 import {
   getPersonAvatar,
   getShowGenres,
@@ -10,8 +12,10 @@ import {
   TVMAZE_BASE_URL,
 } from '../utils/tvmaze'
 
-function ShowPage({ watchlist = [], onToggleWatchlist, onShowLoaded }) {
+function ShowPage() {
   const { id } = useParams()
+  const { add, remove, isInWatchlist } = useWatchlist()
+
   const [show, setShow] = useState(null)
   const [cast, setCast] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -41,12 +45,12 @@ function ShowPage({ watchlist = [], onToggleWatchlist, onShowLoaded }) {
 
         const showData = await showResponse.json()
         setShow(showData)
-        onShowLoaded?.(showData)
 
         try {
-          const castResponse = await fetch(`${TVMAZE_BASE_URL}/shows/${id}/cast`, {
-            signal: controller.signal,
-          })
+          const castResponse = await fetch(
+            `${TVMAZE_BASE_URL}/shows/${id}/cast`,
+            { signal: controller.signal }
+          )
           if (castResponse.ok) {
             const castData = await castResponse.json()
             setCast(Array.isArray(castData) ? castData : [])
@@ -73,7 +77,7 @@ function ShowPage({ watchlist = [], onToggleWatchlist, onShowLoaded }) {
 
     loadShowDetails()
     return () => controller.abort()
-  }, [id, reloadTick, onShowLoaded])
+  }, [id, reloadTick])
 
   if (isLoading) {
     return (
@@ -119,7 +123,7 @@ function ShowPage({ watchlist = [], onToggleWatchlist, onShowLoaded }) {
     )
   }
 
-  const isInWatchlist = watchlist.includes(show.id)
+  const saved = isInWatchlist(show.id)
   const genres = getShowGenres(show)
   const rating = getShowRating(show)
   const year = getShowYear(show)
@@ -139,9 +143,14 @@ function ShowPage({ watchlist = [], onToggleWatchlist, onShowLoaded }) {
   return (
     <div className="show-page">
       <div className="show-page__container">
-        <Link to="/" className="show-page__back">
-          ← Back to Catalogue
-        </Link>
+        <div className="show-page__top-nav">
+          <Link to="/" className="show-page__back">
+            ← Back to Catalogue
+          </Link>
+          <Link to="/watchlist" className="show-page__back">
+            View My Watchlist →
+          </Link>
+        </div>
 
         <article className="show-detail-card">
           <div className="show-detail-card__poster-wrap">
@@ -167,7 +176,9 @@ function ShowPage({ watchlist = [], onToggleWatchlist, onShowLoaded }) {
             <h1 className="show-detail-card__title">{show.name}</h1>
 
             <div className="show-detail-card__meta">
-              <span className="modal-rating">★ {rating}</span>
+              <span className="modal-rating">
+                {rating === 'N/A' ? 'N/A' : `★ ${rating} TVMaze`}
+              </span>
               <span className="modal-dot">•</span>
               <span>{year}</span>
               {show.runtime && (
@@ -192,14 +203,18 @@ function ShowPage({ watchlist = [], onToggleWatchlist, onShowLoaded }) {
 
             <p className="show-detail-card__summary">{summary}</p>
 
+            <div className="show-detail-card__rating-box">
+              <StarRating showId={show.id} size="lg" showLabel />
+            </div>
+
             <div className="show-detail-card__actions">
               <button
                 type="button"
-                className={`modal-watchlist-btn${isInWatchlist ? ' is-saved' : ''}`}
-                aria-pressed={isInWatchlist}
-                onClick={() => onToggleWatchlist(show)}
+                className={`modal-watchlist-btn${saved ? ' is-saved' : ''}`}
+                aria-pressed={saved}
+                onClick={() => (saved ? remove(show.id) : add(show))}
               >
-                {isInWatchlist ? '✓ Remove from Watchlist' : '+ Add to Watchlist'}
+                {saved ? '✓ Remove from Watchlist' : '+ Add to Watchlist'}
               </button>
 
               {show.officialSite && (

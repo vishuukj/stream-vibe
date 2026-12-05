@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import { Scene } from './Scene'
 
 function Hero({
@@ -10,6 +11,30 @@ function Hero({
   videoSrc,
   posterSrc,
 }) {
+  const videoRef = useRef(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [isMuted, setIsMuted] = useState(false)
+
+  const handlePlay = () => {
+    const video = videoRef.current
+    if (!video) return
+    const playPromise = video.play()
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {})
+    }
+  }
+
+  const handlePause = () => {
+    videoRef.current?.pause()
+  }
+
+  const handleToggleMute = () => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = !video.muted
+    setIsMuted(video.muted)
+  }
+
   return (
     <section className="hero" id="top">
       <div className="hero__backdrop" aria-hidden="true" />
@@ -48,17 +73,53 @@ function Hero({
         <div className="hero__player-wrapper">
           <div className="hero__player-glow" aria-hidden="true" />
           <video
+            ref={videoRef}
             className="hero__video"
             controls
             preload="metadata"
             poster={posterSrc}
             src={videoSrc}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onEnded={() => setIsPlaying(false)}
+            onVolumeChange={() => setIsMuted(Boolean(videoRef.current?.muted))}
           >
             Your browser does not support the HTML5 video tag.
           </video>
-          <p className="hero__video-caption">
-            Featured Preview · Use native controls to play, scrub, or enter fullscreen
-          </p>
+
+          <div
+            className="hero__custom-controls"
+            role="group"
+            aria-label="Custom hero video controls"
+          >
+            <div className="hero__control-buttons">
+              <button
+                type="button"
+                className={`hero__ctrl-btn${isPlaying ? ' is-active' : ''}`}
+                onClick={handlePlay}
+                disabled={isPlaying}
+              >
+                ▶ Play
+              </button>
+              <button
+                type="button"
+                className={`hero__ctrl-btn${!isPlaying ? ' is-active' : ''}`}
+                onClick={handlePause}
+                disabled={!isPlaying}
+              >
+                ⏸ Pause
+              </button>
+              <button
+                type="button"
+                className={`hero__ctrl-btn${isMuted ? ' is-muted' : ''}`}
+                aria-pressed={isMuted}
+                onClick={handleToggleMute}
+              >
+                {isMuted ? '🔇 Unmute' : '🔊 Mute'}
+              </button>
+            </div>
+            <span className="hero__video-caption">Featured Preview</span>
+          </div>
         </div>
       </div>
     </section>

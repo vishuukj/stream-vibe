@@ -1,6 +1,17 @@
 import { useEffect } from 'react'
+import { useWatchlist } from '../context/useWatchlist'
+import StarRating from './StarRating'
+import {
+  getShowGenres,
+  getShowPoster,
+  getShowRating,
+  getShowYear,
+  stripHtml,
+} from '../utils/tvmaze'
 
-function ShowModal({ show, isInWatchlist, onClose, onToggleWatchlist }) {
+function ShowModal({ show, onClose }) {
+  const { add, remove, isInWatchlist } = useWatchlist()
+
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -20,18 +31,12 @@ function ShowModal({ show, isInWatchlist, onClose, onToggleWatchlist }) {
 
   if (!show) return null
 
-  const {
-    id,
-    title,
-    genre,
-    year,
-    rating,
-    poster,
-    duration,
-    maturity,
-    cast,
-    description,
-  } = show
+  const saved = isInWatchlist(show.id)
+  const title = show.name || show.title || 'Untitled Show'
+  const genre = getShowGenres(show)[0]
+  const year = getShowYear(show)
+  const rating = getShowRating(show)
+  const description = stripHtml(show.summary || show.description)
 
   return (
     <div className="modal-backdrop" onClick={onClose} role="presentation">
@@ -54,7 +59,7 @@ function ShowModal({ show, isInWatchlist, onClose, onToggleWatchlist }) {
         <div className="modal-poster-col">
           <img
             className="modal-poster"
-            src={poster}
+            src={getShowPoster(show, 'original')}
             alt={`${title} poster`}
           />
         </div>
@@ -62,7 +67,6 @@ function ShowModal({ show, isInWatchlist, onClose, onToggleWatchlist }) {
         <div className="modal-details-col">
           <div className="modal-badges">
             <span className="modal-genre-pill">{genre}</span>
-            {maturity && <span className="modal-maturity">{maturity}</span>}
           </div>
 
           <h2 className="modal-title" id="modal-show-title">
@@ -70,33 +74,27 @@ function ShowModal({ show, isInWatchlist, onClose, onToggleWatchlist }) {
           </h2>
 
           <div className="modal-meta">
-            <span className="modal-rating">★ {rating.toFixed(1)}</span>
+            <span className="modal-rating">
+              {rating === 'N/A' ? 'N/A' : `★ ${rating}`}
+            </span>
             <span className="modal-dot">•</span>
             <span>{year}</span>
-            {duration && (
-              <>
-                <span className="modal-dot">•</span>
-                <span>{duration}</span>
-              </>
-            )}
           </div>
 
           <p className="modal-description">{description}</p>
 
-          {cast && (
-            <p className="modal-cast">
-              <strong>Starring:</strong> {cast}
-            </p>
-          )}
+          <div className="show-detail-card__rating-box">
+            <StarRating showId={show.id} size="md" showLabel />
+          </div>
 
           <div className="modal-actions">
             <button
               type="button"
-              className={`modal-watchlist-btn${isInWatchlist ? ' is-saved' : ''}`}
-              aria-pressed={isInWatchlist}
-              onClick={() => onToggleWatchlist(id)}
+              className={`modal-watchlist-btn${saved ? ' is-saved' : ''}`}
+              aria-pressed={saved}
+              onClick={() => (saved ? remove(show.id) : add(show))}
             >
-              {isInWatchlist ? '✓ Remove' : '+ Add to Watchlist'}
+              {saved ? '✓ Remove' : '+ Add to Watchlist'}
             </button>
 
             <button
@@ -107,8 +105,6 @@ function ShowModal({ show, isInWatchlist, onClose, onToggleWatchlist }) {
               Close
             </button>
           </div>
-
-          <p className="modal-hint">Tip: Press Esc or click outside to close</p>
         </div>
       </div>
     </div>

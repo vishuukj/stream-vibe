@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useWatchlist } from '../context/useWatchlist'
 
 function Navbar({
   brand = 'StreamVibe',
   navLinks = [],
-  watchlistCount = 0,
   onResetGenre,
 }) {
+  const { watchlist } = useWatchlist()
+  const watchlistCount = watchlist.length
   const [activeHref, setActiveHref] = useState('#top')
   const location = useLocation()
   const navigate = useNavigate()
@@ -50,7 +52,8 @@ function Navbar({
         <nav className="navbar__nav" aria-label="Primary navigation">
           <ul className="navbar__links">
             {navLinks.map((link, index) => {
-              const isActive = location.pathname === '/' && activeHref === link.href
+              const isActive =
+                location.pathname === '/' && activeHref === link.href
               return (
                 <li key={link.href}>
                   <a
@@ -72,26 +75,33 @@ function Navbar({
         </nav>
 
         <div className="navbar__actions">
-          <a
-            href="#my-watchlist"
+          <Link
+            to="/watchlist"
             className="navbar__watchlist"
+            data-active={location.pathname === '/watchlist'}
             aria-label={`My Watchlist: ${watchlistCount} ${watchlistCount === 1 ? 'show' : 'shows'}`}
-            onClick={(event) => handleSectionNav(event, '#my-watchlist')}
           >
             <span className="navbar__badge-ring" aria-hidden="true" />
             <span className="navbar__badge-sheen" aria-hidden="true" />
             <span className="navbar__watchlist-label">Watchlist</span>
             <span className="navbar__watchlist-count">{watchlistCount}</span>
-          </a>
+          </Link>
 
-          <span className="navbar__badge" title="4K Ultra HD · High Dynamic Range Active">
+          <span
+            className="navbar__badge"
+            title="4K Ultra HD · High Dynamic Range Active"
+          >
             <span className="navbar__badge-ring" aria-hidden="true" />
             <span className="navbar__badge-sheen" aria-hidden="true" />
             <span className="navbar__badge-dot" aria-hidden="true" />
             <span className="navbar__badge-text">4K HDR</span>
           </span>
 
-          <div className="navbar__avatar" title="Member Profile" aria-label="Member Profile">
+          <div
+            className="navbar__avatar"
+            title="Member Profile"
+            aria-label="Member Profile"
+          >
             SV
           </div>
         </div>

@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { useWatchlist } from '../context/useWatchlist'
+import StarRating from './StarRating'
 import {
   getShowGenres,
   getShowPoster,
@@ -6,12 +8,23 @@ import {
   getShowYear,
 } from '../utils/tvmaze'
 
-function ShowCard({ show, isInWatchlist = false, onToggleWatchlist }) {
+function ShowCard({ show }) {
+  const { add, remove, isInWatchlist } = useWatchlist()
+
+  const saved = isInWatchlist(show.id)
   const name = show.name || show.title || 'Untitled Show'
   const primaryGenre = getShowGenres(show)[0]
   const year = getShowYear(show)
   const rating = getShowRating(show)
   const poster = getShowPoster(show, 'medium')
+
+  const handleToggle = () => {
+    if (saved) {
+      remove(show.id)
+    } else {
+      add(show)
+    }
+  }
 
   return (
     <article className="show-card">
@@ -46,13 +59,15 @@ function ShowCard({ show, isInWatchlist = false, onToggleWatchlist }) {
       </Link>
 
       <div className="show-card__footer">
+        <StarRating showId={show.id} size="sm" />
+
         <button
           type="button"
-          className={`show-card__watchlist-btn${isInWatchlist ? ' is-saved' : ''}`}
-          aria-pressed={isInWatchlist}
-          onClick={() => onToggleWatchlist?.(show)}
+          className={`show-card__watchlist-btn${saved ? ' is-saved' : ''}`}
+          aria-pressed={saved}
+          onClick={handleToggle}
         >
-          {isInWatchlist ? '✓ Remove' : '+ Add to Watchlist'}
+          {saved ? '✓ Remove' : '+ Add to Watchlist'}
         </button>
       </div>
     </article>
