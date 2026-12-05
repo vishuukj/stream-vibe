@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b0b2e"/>
+      <stop offset="55%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#090b10"/>
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0%" y1="45%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090b10" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#090b10" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#090b10" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#bg)"/>
+  
+        <circle cx="200" cy="215" r="88" fill="url(#sunGrad)" opacity="0.92"/>
+        <line x1="60" y1="225" x2="340" y2="225" stroke="#0b0d14" stroke-width="6"/>
+        <line x1="60" y1="245" x2="340" y2="245" stroke="#0b0d14" stroke-width="8"/>
+        <line x1="60" y1="268" x2="340" y2="268" stroke="#0b0d14" stroke-width="11"/>
+        <path d="M0 320 L400 320 M50 320 L0 440 M125 320 L80 440 M200 320 L200 440 M275 320 L320 440 M350 320 L400 440" stroke="#e9d5ff" stroke-opacity="0.35" stroke-width="2"/>
+      
+  <rect width="400" height="600" fill="url(#fade)"/>
+  <rect x="28" y="28" width="10" height="18" rx="3" fill="#E50914"/>
+  <text x="46" y="42" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2.5">GALACTIC ADVENTURE</text>
+  <text x="200" y="465" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="900" letter-spacing="2">STARLIGHT</text>
+  <text x="200" y="508" text-anchor="middle" fill="#e9d5ff" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" letter-spacing="3">BAZAAR</text>
+  <line x1="145" y1="536" x2="255" y2="536" stroke="#e9d5ff" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="200" y="562" text-anchor="middle" fill="#9ca3af" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="3">ONLY ON STREAMVIBE</text>
+</svg>

@@ -1,16 +1,48 @@
-# React + Vite
+# StreamVibe — Interactive Media & Video Streaming Hub
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Week 1 milestone for the **StreamVibe** React project: a Netflix-style streaming home page built with **React** and **Vite**, demonstrating reusable component architecture, unidirectional data flow via props, and dynamic list rendering with `.map()` and `.filter()`.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Sticky Dark-Theme Navbar (`Navbar.jsx`)**: Brand header with quick section links and profile indicator.
+- **Featured Hero Player (`Hero.jsx`)**: Showcases a featured title, metadata, synopsis, and a native HTML5 `<video controls>` player streaming a local sample clip (`public/sample-clip.mp4`).
+- **Props-Driven Show Cards (`ShowCard.jsx`)**: Displays poster artwork, title, release year, and star rating received strictly via props, plus the **Stretch Goal** hover effect that enlarges the card and reveals its genre badge.
+- **Reusable Horizontal Show Rows (`ShowRow.jsx`)**: Uses `display: flex` and `overflow-x: auto` to render sideways-scrolling rows (`Trending`, `Comedy`, and `Sci-Fi & Thrillers`) filtered from `src/data/shows.js`.
 
-## React Compiler
+## 🗂️ Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+StreamVibe/
+├── public/
+│   ├── posters/          # Custom SVG show posters & hero backdrop
+│   ├── favicon.svg
+│   └── sample-clip.mp4   # Compact CC0 sample video clip
+├── src/
+│   ├── components/
+│   │   ├── Hero.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── ShowCard.jsx
+│   │   └── ShowRow.jsx
+│   ├── data/
+│   │   └── shows.js      # 12 show objects + featured hero metadata
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+└── package.json
+```
 
-## Expanding the Oxlint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+
+# Run linter & production build check
+npm run lint
+npm run build
+```

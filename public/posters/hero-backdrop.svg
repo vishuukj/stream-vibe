@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="hbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#4c0519"/>
+    </linearGradient>
+    <radialGradient id="wormhole" cx="65%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#818cf8" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#e11d48" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#hbg)"/>
+  <circle cx="830" cy="345" r="290" fill="url(#wormhole)"/>
+  <ellipse cx="830" cy="345" rx="340" ry="95" fill="none" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="3" transform="rotate(-16 830 345)"/>
+  <ellipse cx="830" cy="345" rx="230" ry="64" fill="none" stroke="#f43f5e" stroke-opacity="0.6" stroke-width="2.5" transform="rotate(-16 830 345)"/>
+  <circle cx="830" cy="345" r="78" fill="#050811" stroke="#7dd3fc" stroke-width="4"/>
+  <text x="80" y="590" fill="#ffffff" opacity="0.9" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" letter-spacing="4">CHRONO DRIFT</text>
+  <text x="80" y="632" fill="#38bdf8" opacity="0.9" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="5">OFFICIAL FEATURED PREVIEW · CLICK PLAY</text>
+</svg>
