@@ -10,6 +10,9 @@ function Hero({
 }) {
   return (
     <section className="hero" id="top">
+      <div className="hero__backdrop" aria-hidden="true" />
+      <div className="hero__vignette" aria-hidden="true" />
+
       <div className="hero__inner">
         <div className="hero__content">
           {tagline && <span className="hero__tagline">{tagline}</span>}
@@ -31,6 +34,7 @@ function Hero({
         </div>
 
         <div className="hero__player-wrapper">
+          <div className="hero__player-glow" aria-hidden="true" />
           <video
             className="hero__video"
             controls
