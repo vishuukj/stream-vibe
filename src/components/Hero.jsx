@@ -1,3 +1,5 @@
+import { Scene } from './Scene'
+
 function Hero({
   title,
   tagline,
@@ -31,6 +33,16 @@ function Hero({
           </div>
 
           <p className="hero__description">{description}</p>
+
+          <div className="hero__upload-dock">
+            <Scene />
+            <div className="hero__upload-copy">
+              <span className="hero__upload-eyebrow">Creator Studio</span>
+              <p className="hero__upload-text">
+                Upload your trailer or indie short directly to the StreamVibe catalogue.
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="hero__player-wrapper">

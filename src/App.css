@@ -228,6 +228,52 @@
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
+.hero__upload-dock {
+  margin-top: 1.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 540px;
+  padding-right: 1.35rem;
+  border-radius: 20px;
+  background: #16191f;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.shader-frame {
+  position: relative;
+  flex: 0 0 255px;
+  width: 255px;
+  height: 188px;
+  background: #16191f;
+  overflow: hidden;
+}
+
+.hero__upload-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem 0;
+}
+
+.hero__upload-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+
+.hero__upload-text {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
 .hero__player-wrapper {
   position: relative;
   display: flex;
@@ -509,6 +555,19 @@
   .catalogue {
     padding-left: 1.15rem;
     padding-right: 1.15rem;
+  }
+
+  .hero__upload-dock {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 1rem 1.1rem;
+  }
+
+  .shader-frame {
+    flex: none;
+    width: 240px;
+    height: 176px;
   }
 
   .show-row {
