@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 function Navbar({
   brand = 'StreamVibe',
@@ -7,31 +8,49 @@ function Navbar({
   onResetGenre,
 }) {
   const [activeHref, setActiveHref] = useState('#top')
+  const location = useLocation()
+  const navigate = useNavigate()
 
-  const handleNavClick = (href) => {
+  const handleSectionNav = (event, href) => {
     setActiveHref(href)
     onResetGenre?.()
+
+    if (location.pathname !== '/') {
+      event.preventDefault()
+      navigate(`/${href === '#top' ? '' : href}`)
+      setTimeout(() => {
+        if (href === '#top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        } else {
+          document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+        }
+      }, 60)
+    }
   }
 
   return (
     <header className="navbar">
       <div className="navbar__inner">
-        <a
-          href="#top"
+        <Link
+          to="/"
           className="navbar__brand"
           aria-label={`${brand} Home`}
-          onClick={() => handleNavClick('#top')}
+          onClick={() => {
+            setActiveHref('#top')
+            onResetGenre?.()
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
         >
           <span className="navbar__logo-icon" aria-hidden="true">
             ▶
           </span>
           <span className="navbar__logo-text">{brand}</span>
-        </a>
+        </Link>
 
         <nav className="navbar__nav" aria-label="Primary navigation">
           <ul className="navbar__links">
             {navLinks.map((link, index) => {
-              const isActive = activeHref === link.href
+              const isActive = location.pathname === '/' && activeHref === link.href
               return (
                 <li key={link.href}>
                   <a
@@ -39,7 +58,7 @@ function Navbar({
                     className="navbar__link"
                     data-active={isActive}
                     style={{ '--nav-delay': `${index * 0.65}s` }}
-                    onClick={() => handleNavClick(link.href)}
+                    onClick={(event) => handleSectionNav(event, link.href)}
                   >
                     <span className="navbar__link-ring" aria-hidden="true" />
                     <span className="navbar__link-sheen" aria-hidden="true" />
@@ -57,6 +76,7 @@ function Navbar({
             href="#my-watchlist"
             className="navbar__watchlist"
             aria-label={`My Watchlist: ${watchlistCount} ${watchlistCount === 1 ? 'show' : 'shows'}`}
+            onClick={(event) => handleSectionNav(event, '#my-watchlist')}
           >
             <span className="navbar__badge-ring" aria-hidden="true" />
             <span className="navbar__badge-sheen" aria-hidden="true" />

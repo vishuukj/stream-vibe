@@ -5,7 +5,6 @@ function ShowRow({
   title,
   shows,
   watchlist = [],
-  onSelectShow,
   onToggleWatchlist,
   emptyMessage,
 }) {
@@ -29,7 +28,6 @@ function ShowRow({
               key={show.id}
               show={show}
               isInWatchlist={watchlist.includes(show.id)}
-              onSelectShow={onSelectShow}
               onToggleWatchlist={onToggleWatchlist}
             />
           ))}
